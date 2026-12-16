@@ -14,7 +14,6 @@
       --text-soft: #5b6b7f;
       --accent: #2563eb;
       --accent-soft: #dbeafe;
-      --green: #10b981;
       --green-soft: #d1fae5;
       --green-text: #065f46;
     }
@@ -24,6 +23,8 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     html {
@@ -52,8 +53,8 @@
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       border-radius: 0;
-      padding: 12px 16px;
-      padding-top: max(12px, env(safe-area-inset-top));
+      padding: 13px 16px;
+      padding-top: max(13px, env(safe-area-inset-top));
     }
 
     .header-inner {
@@ -66,31 +67,22 @@
     }
 
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
       text-decoration: none;
-      color: var(--text-main);
+      color: #0f172a;
       font-weight: 600;
       font-size: 15px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--green);
-      flex-shrink: 0;
+      letter-spacing: -0.2px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
+      margin-left: auto;
     }
 
     .nav-links a {
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
       text-decoration: none;
       color: var(--text-soft);
@@ -104,17 +96,12 @@
       color: var(--text-main);
     }
 
-    .nav-links a.nav-cta {
+    .nav-links a.active {
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 600;
     }
 
-    .nav-links a.nav-cta:hover {
-      background: #bfdbfe;
-    }
-
-    /* Кнопка гамбургер */
     .burger-btn {
       display: none;
       background: var(--surface-soft);
@@ -129,7 +116,7 @@
       font-size: 18px;
     }
 
-    /* Основной контейнер контента */
+    /* Основной контейнер */
     .main-content {
       width: 100%;
       max-width: 720px;
@@ -141,7 +128,6 @@
       flex: 1;
     }
 
-    /* Карточки */
     .card {
       width: 100%;
       background: var(--surface);
@@ -152,7 +138,6 @@
       scroll-margin-top: 70px;
     }
 
-    /* Главный блок профиля */
     .hero-card {
       background: linear-gradient(155deg, #ffffff 0%, #eef4fa 100%);
     }
@@ -163,20 +148,30 @@
       gap: 16px;
     }
 
-    .monogram {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #dbeafe 0%, #cbd5e1 100%);
-      border: 1px solid #bfdbfe;
+    /* Аккуратная маленькая рамка для фото */
+    .avatar-frame {
+      width: 66px;
+      height: 66px;
+      padding: 3px;
+      border-radius: 15px;
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: 1px;
-      color: #1e3a8a;
-      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      object-fit: cover;
+      object-position: center 20%;
+      background-color: var(--surface-soft);
+      pointer-events: none;
+      -webkit-touch-callout: none;
     }
 
     .hero-title h1 {
@@ -207,8 +202,6 @@
       font-weight: 600;
       color: var(--text-main);
     }
-
-    /* Заголовки секций */
     .section-title {
       font-size: 12px;
       text-transform: uppercase;
@@ -286,7 +279,6 @@
       margin-top: 6px;
     }
 
-    /* Теги навыков */
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -303,20 +295,16 @@
       font-weight: 500;
     }
 
-    /* Блок связи и портфолио */
-    .portfolio-note {
+    /* Контакты */
+    .contact-note {
       font-size: 14px;
-      color: #334155;
-      margin-bottom: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
+      color: var(--text-soft);
+      margin-bottom: 12px;
     }
 
     .contacts-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 10px;
     }
 
@@ -324,7 +312,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      padding: 14px;
+      padding: 14px 16px;
       border-radius: 12px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -354,22 +342,21 @@
     }
 
     .contact-value {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--accent);
       word-break: break-all;
     }
 
-    /* Квадратный подвал во всю ширину экрана */
+    /* Подвал */
     .site-footer {
       width: 100%;
-      background: var(--surface);
+      background: #f3f7fb;
       border-top: 1px solid var(--border);
       border-radius: 0;
-      padding: 18px 16px;
-      padding-bottom: max(18px, env(safe-area-inset-bottom));
-      font-size: 13px;
-      color: var(--text-soft);
+      padding: 36px 16px;
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
+      margin-top: 12px;
     }
 
     .footer-inner {
@@ -379,22 +366,45 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-links {
-      display: flex;
       gap: 16px;
     }
 
-    .footer-links a {
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      letter-spacing: 0.3px;
       color: var(--text-soft);
-      text-decoration: none;
-      font-weight: 500;
     }
 
-    .footer-links a:hover {
+    .footer-meta strong {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .footer-sep {
+      opacity: 0.4;
+    }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .back-top:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
       color: var(--accent);
     }
 
@@ -427,7 +437,6 @@
         flex-wrap: wrap;
       }
 
-      .contacts-grid,
       .meta-grid {
         grid-template-columns: 1fr;
       }
@@ -436,44 +445,42 @@
         padding: 18px 16px;
       }
 
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
+      .site-footer {
+        padding: 28px 16px;
       }
     }
   </style>
 </head>
-<body>
-  <!-- Квадратная шапка на всю ширину -->
+<body oncontextmenu="return false;" ondragstart="return false;">
+  <!-- Квадратная шапка -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#profile" class="brand">
-        <span class="status-dot"></span>
-        <span>zhukov.website</span>
-      </a>
+      <a href="#profile" class="brand">Визитка</a>
 
       <button type="button" class="burger-btn" id="burger-btn" aria-label="Меню">☰</button>
 
       <nav class="nav-links" id="nav-menu">
-        <a href="#profile">Профиль</a>
+        <a href="#profile" class="active">Профиль</a>
         <a href="#experience">Опыт</a>
         <a href="#education">Образование</a>
         <a href="#skills">Навыки</a>
-        <a href="#contact" class="nav-cta">Связаться</a>
+        <a href="#extra">Увлечения</a>
+        <a href="#contact">Контакты</a>
       </nav>
     </div>
   </header>
 
   <main class="main-content">
-       <!-- Профиль -->
+    <!-- Профиль с фото в рамке -->
     <section id="profile" class="card hero-card">
       <div class="hero-top">
-        <img src="photo_2026-12-16_21-19-45.jpg" alt="Георгий Жуков" class="avatar">
+        <div class="avatar-frame">
+          <img src="photo_2026-12-16_21-19-45.jpg" alt="Георгий Жуков" class="avatar" draggable="false">
+        </div>
         <div class="hero-title">
           <h1>Георгий Жуков</h1>
         </div>
       </div>
-
 
       <div class="meta-grid">
         <div class="meta-item">
@@ -482,7 +489,7 @@
         </div>
         <div class="meta-item">
           <span>Место рождения</span>
-          <strong>Москва</strong>
+          <strong>г. Москва</strong>
         </div>
       </div>
     </section>
@@ -493,7 +500,7 @@
       <div class="item">
         <div class="item-header">
           <span class="item-title">Production Support Analyst</span>
-          <span class="item-date">2025 — 2026</span>
+          <span class="item-date">2024 — 2026</span>
         </div>
         <div class="item-sub">ООО «Сок Воркс»</div>
         <p class="item-desc">Поддержка и мониторинг стабильности продакшн-систем, анализ логов, диагностика сбоев и взаимодействие с командой разработки.</p>
@@ -525,9 +532,9 @@
       </div>
     </section>
 
-    <!-- Навыки и лицензии -->
+    <!-- Навыки -->
     <section id="skills" class="card">
-      <div class="section-title">Навыки и лицензии</div>
+      <div class="section-title">Навыки</div>
       <div class="tags">
         <span class="tag">Production Support</span>
         <span class="tag">Анализ логов и SQL</span>
@@ -536,79 +543,129 @@
         <span class="tag">Git &amp; GitHub</span>
         <span class="tag">Администрирование ПК</span>
         <span class="tag">Сети и API</span>
+      </div>
+    </section>
+
+    <!-- Увлечения -->
+    <section id="extra" class="card">
+      <div class="section-title">Увлечения</div>
+      <div class="tags">
         <span class="tag">Управление яхтой (Bareboat Skipper)</span>
         <span class="tag">Вождение (категория B)</span>
         <span class="tag">Самбо</span>
       </div>
     </section>
 
-    <!-- Связаться и портфолио -->
+    <!-- Контакты -->
     <section id="contact" class="card">
-      <div class="section-title">Связаться</div>
-      <p class="portfolio-note">
-        Примеры проектов и подробное портфолио — по запросу на электронную почту.
-      </p>
+      <div class="section-title">Контакты</div>
+      <p class="contact-note">По всем вопросам пишите на почту:</p>
       <div class="contacts-grid">
         <button type="button" class="contact-tile" onclick="copyEmail()">
           <div class="contact-top">
-            <span>Почта</span>
-            <span id="copy-status">копировать</span>
+            <span>Электронная почта</span>
+            <span id="copy-status">нажмите, чтобы скопировать</span>
           </div>
-          <div class="contact-value" id="email-text">mail@example.com</div>
+          <div class="contact-value" id="email-text">zhukov.website@rambler.ru</div>
         </button>
-
-        <a href="https://github.com" class="contact-tile" target="_blank">
-          <div class="contact-top">
-            <span>GitHub</span>
-            <span>↗</span>
-          </div>
-          <div class="contact-value">https://github.com</div>
-        </a>
       </div>
     </section>
   </main>
 
-  <!-- Квадратный подвал на всю ширину -->
+  <!-- Подвал -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <div>2026 · zhukov.website · Москва</div>
-      <div class="footer-links">
-        <a href="#profile">Наверх ↑</a>
-        <a href="#contact">Почта</a>
-        <a href="https://github.com" target="_blank">GitHub</a>
+      <div class="footer-meta">
+        <strong>Визитка</strong>
+        <span class="footer-sep">/</span>
+        <span>г. Москва · 2026</span>
       </div>
+      <a href="#profile" class="back-top">Наверх ↑</a>
     </div>
   </footer>
 
   <script>
+    // Запрет правого клика и клавиш просмотра кода
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C', 'i', 'j', 'c'].includes(e.key)) ||
+        (e.ctrlKey && ['U', 'S', 'u', 's'].includes(e.key)) ||
+        (e.metaKey && e.altKey && ['I', 'J', 'U', 'i', 'j', 'u'].includes(e.key))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
     const burgerBtn = document.getElementById('burger-btn');
     const navMenu = document.getElementById('nav-menu');
+    const navLinks = navMenu.querySelectorAll('a');
+    const sections = document.querySelectorAll('main section[id]');
 
     burgerBtn.addEventListener('click', () => {
       navMenu.classList.toggle('open');
       burgerBtn.textContent = navMenu.classList.contains('open') ? '✕' : '☰';
     });
 
-    navMenu.querySelectorAll('a').forEach(link => {
+    function setActiveLink(id) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+
+    navLinks.forEach(link => {
       link.addEventListener('click', () => {
+        const targetId = link.getAttribute('href').substring(1);
+        setActiveLink(targetId);
         navMenu.classList.remove('open');
         burgerBtn.textContent = '☰';
       });
     });
 
+    window.addEventListener('scroll', () => {
+      let currentId = 'profile';
+      const scrollPos = window.scrollY + 120;
+
+      sections.forEach(section => {
+        if (scrollPos >= section.offsetTop) {
+          currentId = section.getAttribute('id');
+        }
+      });
+
+      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 20) {
+        currentId = 'contact';
+      }
+
+      setActiveLink(currentId);
+    });
+
     function copyEmail() {
       const email = document.getElementById('email-text').textContent.trim();
-      navigator.clipboard.writeText(email).then(() => {
-        const status = document.getElementById('copy-status');
+      const status = document.getElementById('copy-status');
+
+      const showCopied = () => {
         status.textContent = 'скопировано ✓';
         status.style.color = '#059669';
         setTimeout(() => {
-          status.textContent = 'копировать';
+          status.textContent = 'нажмите, чтобы скопировать';
           status.style.color = '';
         }, 2000);
-      });
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(showCopied);
+      } else {
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showCopied();
+      }
     }
   </script>
 </body>
 </html>
-
